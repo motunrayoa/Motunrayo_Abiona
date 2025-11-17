@@ -1,0 +1,635 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --sidebar-bg: #1f2337;
+  --sidebar-muted: #8b90a6;
+  --content-bg: #f8f9fe;
+  --card-border: #eceef4;
+  --text-dark: #1b1f33;
+  --text-muted: #9ca1b5;
+  --accent: #4767eb;
+}
+
+body {
+  margin: 0;
+  font-family: "Mulish", sans-serif;
+  background-color: var(--content-bg);
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+}
+
+.dashboard {
+  min-height: 100vh;
+  background-color: var(--content-bg);
+}
+
+/* ensure children stretch to full height so sidebar fills viewport */
+.dashboard {
+  display: flex;
+  align-items: stretch;
+}
+
+.sidebar {
+  width: 260px;
+  background-color: var(--sidebar-bg);
+}
+
+/* make sidebar fill the viewport height and scroll internally if needed */
+.sidebar {
+  height: 100vh;
+  overflow: auto;
+}
+
+.brand-indicator {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #4a60ff;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.brand-name {
+  font-weight: 600;
+}
+
+.brand-version {
+  color: var(--sidebar-muted);
+  font-size: 0.75rem;
+}
+
+.sidebar .nav-link {
+  color: var(--sidebar-muted);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.9rem;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  font-weight: 500;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.content {
+  flex: 1;
+  background-color: var(--content-bg);
+  min-height: 100vh;
+}
+
+.content-header {
+  padding: 24px 32px;
+  border-bottom: 1px solid var(--card-border);
+  color: #252733;
+}
+
+.content-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1;
+}
+
+.header-actions {
+  gap: 1rem;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--card-border);
+  background-color: #fff;
+  color: var(--text-muted);
+}
+
+.icon-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.icon-btn i {
+  font-size: 16px;
+}
+
+.header-actions .user-name {
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.create-btn {
+  border: none;
+  background-color: var(--accent);
+  padding: 0.65rem 1.4rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 12px 18px rgba(71, 103, 235, 0.25);
+}
+
+.create-btn:hover {
+  background-color: #3653d9;
+}
+
+.user-name {
+  font-weight: 600;
+}
+
+.avatar {
+  width: 47px;
+  height: 47px;
+  object-fit: cover;
+}
+
+.content-body {
+  padding-top: 32px;
+}
+
+.stats-row {
+  --bs-gutter-x: 32px;
+  --bs-gutter-y: 32px;
+}
+
+/* Mobile: two stat cards per row and tighter vertical gap */
+@media (max-width: 576px) {
+  .stats-row {
+    --bs-gutter-x: 12px;
+    --bs-gutter-y: 8px; /* tighter vertical gap between rows */
+  }
+
+  /* Use Bootstrap col widths to ensure two per row (each 50%) */
+  .stats-row > .col-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+}
+
+.stat-card {
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 32px;
+  background-color: #fff;
+}
+
+.stat-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px rgba(71, 103, 235, 0.13);
+}
+
+.stat-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.2px;
+  color: var(--text-muted);
+  line-height: 20px;
+}
+
+.stat-value {
+  margin: 0;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.dashboard-card {
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  background-color: #fff;
+  box-shadow: 0 10px 35px rgba(25, 32, 55, 0.05);
+}
+
+.dashboard-card .card-header,
+.dashboard-card .card-body {
+  padding: 32px;
+}
+
+.dashboard-card .card-header {
+  padding-bottom: 16px;
+}
+
+.card-title {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.chart-legend span {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.legend-dot.today {
+  background-color: var(--accent);
+}
+
+.legend-dot.yesterday {
+  background-color: #c6ccde;
+}
+
+.trend-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.trend-card__chart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.trend-card__chart canvas {
+  width: 100%;
+  min-height: 380px;
+}
+
+.trend-card__chart .card-body {
+  flex: 1;
+  display: flex;
+}
+
+.trend-card__chart .card-body canvas {
+  flex: 1;
+}
+
+.trend-card__metrics {
+  min-width: 280px;
+  border-top: 1px solid var(--card-border);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Offcanvas sidebar overrides */
+.offcanvas-sidebar {
+  background-color: var(--sidebar-bg);
+  min-height: 100%;
+}
+
+.offcanvas .nav-link {
+  color: var(--sidebar-muted);
+}
+
+.offcanvas .nav-link.active,
+.offcanvas .nav-link:hover {
+  color: #fff;
+  background-color: rgba(255,255,255,0.04);
+}
+
+.ticket-row,
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.ticket-row:last-child,
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.ticket-row span {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.ticket-row strong {
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 1.1rem;
+}
+
+.metric-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.metric-row:last-child {
+  border-bottom: none;
+}
+
+.metric-row p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.metric-row span {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-dark);
+  font-size: 1.65rem;
+}
+
+.create-task-btn {
+  border: 1px dashed var(--card-border);
+  border-radius: 14px;
+  padding: 12px;
+  background-color: transparent;
+  color: var(--text-muted);
+  font-weight: 500;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.create-task-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.task-item .form-check-input {
+  border-radius: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-right: 0.7rem;
+}
+
+.task-item.completed .form-check-input {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.task-item.completed .form-check-label {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.modal-content {
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.15);
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+.modal .form-label {
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.trend-card .card-header {
+  padding-bottom: 12px;
+}
+
+.trend-card .card-body {
+  padding-top: 0;
+}
+
+@media (max-width: 992px) {
+  .sidebar {
+    display: none;
+  }
+
+  /* stack header actions above the title on mobile */
+  .content-header {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 16px;
+  }
+
+  .content-header h1 {
+    align-self: flex-start;
+    margin: 0;
+  }
+
+  .trend-card__metrics {
+    border-left: none;
+    border-top: 1px solid var(--card-border);
+  }
+}
+
+/* Treat the offcanvas as a static sidebar on large screens */
+@media (min-width: 992px) {
+  /* make sidebar fixed on desktop so it always fills viewport while scrolling */
+  .offcanvas.offcanvas-start.offcanvas-lg,
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 260px;
+    flex: 0 0 260px;
+    z-index: 1040; /* above content but below modals */
+  }
+
+  .offcanvas.offcanvas-start.offcanvas-lg .offcanvas-body {
+    padding: 0;
+  }
+
+  /* push content to the right so it doesn't sit under the fixed sidebar */
+  .content {
+    margin-left: 260px;
+    flex: 1 1 auto;
+    min-height: 100vh;
+  }
+
+  /* Force display/visibility to override bootstrap's offcanvas hidden rules */
+  .offcanvas.offcanvas-start.offcanvas-lg {
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    -webkit-transform: none !important;
+    transition: none !important;
+    display: block !important;
+  }
+}
+
+/* Chart responsive improvements */
+.trend-card__chart {
+  position: relative;
+}
+
+.trend-card__chart canvas {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16/9;
+  max-height: 480px;
+}
+
+/* Additional mobile-friendly adjustments */
+@media (max-width: 576px) {
+  .content-header {
+    padding: 16px;
+  }
+
+  .content-header h1 {
+    font-size: 18px;
+  }
+
+  .header-actions .user-name {
+    display: none; /* hide name to save space */
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .create-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .stat-card {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+
+  .dashboard-card .card-header,
+  .dashboard-card .card-body {
+    padding: 18px;
+  }
+
+  /* Make chart shorter on very small screens */
+  .trend-card__chart canvas {
+    min-height: 240px;
+  }
+
+  /* stack metrics under the chart and reduce padding */
+  .trend-card__metrics {
+    min-width: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+  }
+
+  .metric-row {
+    flex: 0 0 48%;
+    align-items: flex-start;
+    text-align: left;
+    padding: 8px 0;
+  }
+
+  .metric-row span {
+    font-size: 1.1rem;
+  }
+
+  .offcanvas .offcanvas-header {
+    border-bottom: 1px solid var(--card-border);
+  }
+}
+
+/* Fix: ensure the offcanvas uses the dark sidebar background on mobile
+   and the sidebar fills the full offcanvas width to avoid a white
+   'extension' to the right of the menu. */
+@media (max-width: 991.98px) {
+  /* Remove the default white background Bootstrap applies to .offcanvas */
+  .offcanvas.offcanvas-start {
+    background-color: transparent;
+  }
+
+  /* Make the sidebar inside the offcanvas fill the available width */
+  .offcanvas.offcanvas-start .sidebar {
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    overflow: auto;
+    background-color: var(--sidebar-bg);
+  }
+}
+
+/* On small screens, make the offcanvas not cover the whole viewport so the
+   user can still see a portion of the underlying content. We set the
+   offcanvas width to 80% and keep a visible gap on the right. */
+@media (max-width: 576px) {
+  .offcanvas.offcanvas-start {
+    width: 80% !important;
+    max-width: 80% !important;
+  }
+
+  /* Ensure the sidebar itself matches the offcanvas width */
+  .offcanvas.offcanvas-start .sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Style the Bootstrap white close button so it stands out over the dark bg */
+  .offcanvas-header .btn-close-white {
+    filter: invert(1) brightness(1.3);
+    opacity: 0.95;
+  }
+}
+
+/* Position close button inside the sidebar on the top-right so the sidebar
+   fills the height but not the width. Works on mobile (d-lg-none used).
+   Increase z-index so it stays above sidebar content. */
+.sidebar {
+  position: relative;
+}
+
+.sidebar-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1100;
+  border: none;
+}
+
+/* Make sure sidebar fills the viewport height on mobile while width is limited */
+@media (max-width: 991.98px) {
+  .offcanvas.offcanvas-start .sidebar {
+    height: 100vh;
+  }
+}
+
+@media (min-width: 992px) {
+  .trend-card {
+    flex-direction: row;
+  }
+
+  .trend-card__metrics {
+    border-top: none;
+    border-left: 1px solid var(--card-border);
+  }
+}
